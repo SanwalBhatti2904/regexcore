@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regex Reference — RegexCore</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <a href="../index.html" class="brand-mark" aria-label="RegexCore home"
+            >/.*/</a
+          >
+          <div class="brand-text">
+            <h1>Regex<span>Core</span></h1>
+            <p class="tagline">Visual Regex & Text Pattern Studio</p>
+          </div>
+        </div>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="../index.html" class="nav-link">Studio</a>
+          <a href="reference.html" class="nav-link active" aria-current="page"
+            >Reference</a
+          >
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+      </header>
+
+      <main class="reference-page" style="padding: 24px 0">
+        <h2 style="font-size: 22px; margin-bottom: 20px">Regex Cheat Sheet</h2>
+
+        <section class="ref-section" style="margin-bottom: 24px">
+          <h3
+            style="
+              font-size: 14px;
+              color: var(--cyan);
+              margin-bottom: 10px;
+              text-transform: uppercase;
+              letter-spacing: 0.1em;
+            "
+          >
+            Anchors
+          </h3>
+          <dl
+            class="ref-list"
+            style="display: flex; flex-direction: column; gap: 6px"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >^</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">
+                Start of string (or line in multiline mode)
+              </dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >$</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">
+                End of string (or line in multiline mode)
+              </dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >\b</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Word boundary</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="ref-section" style="margin-bottom: 24px">
+          <h3
+            style="
+              font-size: 14px;
+              color: var(--cyan);
+              margin-bottom: 10px;
+              text-transform: uppercase;
+              letter-spacing: 0.1em;
+            "
+          >
+            Character Classes
+          </h3>
+          <dl
+            class="ref-list"
+            style="display: flex; flex-direction: column; gap: 6px"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >.</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Any character (except newline)</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >\d</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Digit [0-9]</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >\w</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Word character [a-zA-Z0-9_]</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >\s</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Whitespace</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="ref-section" style="margin-bottom: 24px">
+          <h3
+            style="
+              font-size: 14px;
+              color: var(--cyan);
+              margin-bottom: 10px;
+              text-transform: uppercase;
+              letter-spacing: 0.1em;
+            "
+          >
+            Quantifiers
+          </h3>
+          <dl
+            class="ref-list"
+            style="display: flex; flex-direction: column; gap: 6px"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >*</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">0 or more</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >+</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">1 or more</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >?</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">0 or 1</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >{n,m}</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Between n and m</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="ref-section" style="margin-bottom: 24px">
+          <h3
+            style="
+              font-size: 14px;
+              color: var(--cyan);
+              margin-bottom: 10px;
+              text-transform: uppercase;
+              letter-spacing: 0.1em;
+            "
+          >
+            Flags
+          </h3>
+          <dl
+            class="ref-list"
+            style="display: flex; flex-direction: column; gap: 6px"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >g</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Global — find all matches</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >i</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Case-insensitive</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >m</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Multiline</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >s</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Dotall — . matches newlines</dd>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 12px;
+                background: var(--surface);
+                border-radius: 6px;
+                border: 1px solid var(--border);
+              "
+            >
+              <dt>
+                <code style="font-family: var(--mono); color: var(--yellow)"
+                  >u</code
+                >
+              </dt>
+              <dd style="color: var(--dim)">Unicode</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="ref-cta" style="margin-top: 32px">
+          <a href="../index.html" class="tool" style="display: inline-flex"
+            >← Back to Studio</a
+          >
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

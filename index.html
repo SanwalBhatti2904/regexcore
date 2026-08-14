@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>RegexCore — Visual Regex & Text Pattern Studio</title>
+  <meta name="description" content="RegexCore: a live, visual regex and text pattern studio with capture groups, replace mode, pattern library, and history." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ HEADER ============ -->
+    <header class="app-header">
+      <div class="brand">
+        <a href="index.html" class="brand-mark" aria-label="RegexCore home">/.*/</a>
+        <div class="brand-text">
+          <h1>Regex<span>Core</span></h1>
+          <p class="tagline">Visual Regex & Text Pattern Studio</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="index.html" class="nav-link active" aria-current="page">Studio</a>
+        <a href="pages/reference.html" class="nav-link">Reference</a>
+        <a href="pages/about.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="historyBtn" title="Pattern history (Ctrl+H)" aria-label="Pattern history">
+          <span class="icon" aria-hidden="true">🕐</span>
+        </button>
+        <button type="button" class="icon-btn" id="shortcutsBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+          <span class="icon" aria-hidden="true">⌨</span>
+        </button>
+        <div class="status-chip" id="statusChip" data-state="idle" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="statusLabel">READY</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ PATTERN CONSOLE ============ -->
+    <section class="pattern-console" aria-label="Regex pattern input">
+      <div class="pattern-console-row">
+        <label class="field-label" for="patternInput">Pattern</label>
+        <div class="pattern-shell" id="patternShell">
+          <span class="delimiter" aria-hidden="true">/</span>
+          <input
+            type="text"
+            id="patternInput"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="type a pattern…"
+            aria-describedby="patternError"
+          />
+          <span class="delimiter" aria-hidden="true">/</span>
+          <div class="flags" role="group" aria-label="Regex flags">
+            <label class="flag" title="global — find all matches">
+              <input type="checkbox" id="flagG" checked /><span>g</span>
+            </label>
+            <label class="flag" title="ignore case">
+              <input type="checkbox" id="flagI" /><span>i</span>
+            </label>
+            <label class="flag" title="multiline — ^ and $ match line boundaries">
+              <input type="checkbox" id="flagM" /><span>m</span>
+            </label>
+            <label class="flag" title="dotall — . matches newlines">
+              <input type="checkbox" id="flagS" /><span>s</span>
+            </label>
+            <label class="flag" title="unicode">
+              <input type="checkbox" id="flagU" /><span>u</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="pattern-console-row pattern-console-meta">
+        <p class="pattern-error" id="patternError" role="alert" hidden></p>
+        <div class="pattern-library">
+          <label class="field-label" for="librarySelect">Library</label>
+          <select id="librarySelect" class="select">
+            <option value="">— pick a pattern —</option>
+            <optgroup label="Contact">
+              <option value="emails">Email addresses</option>
+              <option value="urls">URLs (http/https)</option>
+              <option value="phones">Phone numbers</option>
+              <option value="ipv4">IPv4 addresses</option>
+            </optgroup>
+            <optgroup label="Identifiers">
+              <option value="hexColor">Hex color codes</option>
+              <option value="slug">URL slugs</option>
+              <option value="uuid">UUIDs</option>
+            </optgroup>
+            <optgroup label="Structure">
+              <option value="htmlTags">HTML tags</option>
+              <option value="quoted">Quoted strings</option>
+              <option value="numbers">Numbers (int + float)</option>
+              <option value="whitespace">Whitespace runs</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUICK UTILITIES ============ -->
+    <section class="toolbar" aria-label="Quick utilities">
+      <span class="toolbar-label">Quick actions</span>
+      <button type="button" class="tool" data-utility="urls">
+        <span class="glyph" aria-hidden="true">↗</span>Extract URLs
+      </button>
+      <button type="button" class="tool" data-utility="strip-html">
+        <span class="glyph" aria-hidden="true">&lt;/&gt;</span>Strip HTML Tags
+      </button>
+      <button type="button" class="tool" data-utility="snake">
+        <span class="glyph" aria-hidden="true">aA</span>camelCase → snake_case
+      </button>
+      <button type="button" class="tool" data-utility="emails">
+        <span class="glyph" aria-hidden="true">@</span>Extract Emails
+      </button>
+      <button type="button" class="tool" data-utility="dedupe">
+        <span class="glyph" aria-hidden="true">≡</span>Dedupe Lines
+      </button>
+      <button type="button" class="tool" data-utility="sort-lines">
+        <span class="glyph" aria-hidden="true">↕</span>Sort Lines
+      </button>
+    </section>
+
+    <!-- ============ WORKSPACE ============ -->
+    <main class="workspace">
+      <!-- Tabs bar (above both panes) -->
+      <div class="workspace-tabs-bar" role="tablist" aria-label="Workspace mode">
+        <button role="tab" class="tab active" id="tabHighlight" aria-selected="true" aria-controls="paneHighlight" data-mode="highlight">
+          <span class="tab-icon" aria-hidden="true">◎</span>Highlight
+        </button>
+        <button role="tab" class="tab" id="tabReplace" aria-selected="false" aria-controls="paneReplace" data-mode="replace">
+          <span class="tab-icon" aria-hidden="true">⇄</span>Replace
+        </button>
+        <button role="tab" class="tab" id="tabGroups" aria-selected="false" aria-controls="paneGroups" data-mode="groups">
+          <span class="tab-icon" aria-hidden="true">▤</span>Groups
+        </button>
+      </div>
+
+      <!-- Panes grid (side-by-side on desktop) -->
+      <div class="workspace-panes">
+        <!-- LEFT: raw input -->
+        <section class="pane pane-input">
+          <div class="pane-head">
+            <h2>Test Input</h2>
+            <span class="pane-stat" id="charCount">0 chars</span>
+            <span class="spacer"></span>
+            <button type="button" class="mini-btn" id="sampleBtn">Sample</button>
+            <button type="button" class="mini-btn" id="clearBtn">Clear</button>
+          </div>
+          <textarea
+            id="testText"
+            spellcheck="false"
+            placeholder="Paste or type text to test against…"
+            aria-label="Test text"></textarea>
+        </section>
+
+        <div class="pane-divider" aria-hidden="true"></div>
+
+        <!-- RIGHT: output (all modes live here) -->
+        <section class="pane pane-output" id="paneOutput">
+          <!-- HIGHLIGHT MODE -->
+          <div class="pane-mode" id="paneHighlight" role="tabpanel">
+            <div class="pane-head">
+              <h2>Match Output</h2>
+              <span class="match-badge zero" id="matchBadge">0 matches</span>
+              <span class="spacer"></span>
+              <button type="button" class="mini-btn" id="copyBtn">Copy</button>
+            </div>
+            <div class="output-scroll" id="outputScroll">
+              <pre id="outputView" aria-live="polite"></pre>
+              <div class="empty-hint" id="emptyHint" hidden>
+                <span class="empty-hint-title">No matches</span>
+                <span class="empty-hint-sub">Tweak the pattern or flags</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- REPLACE MODE -->
+          <div class="pane-mode" id="paneReplace" role="tabpanel" hidden>
+            <div class="pane-head">
+              <h2>Replace</h2>
+              <span class="pane-stat" id="replaceCount">0 substitutions</span>
+              <span class="spacer"></span>
+              <button type="button" class="mini-btn" id="applyReplaceBtn">Apply</button>
+              <button type="button" class="mini-btn" id="copyReplaceBtn">Copy</button>
+            </div>
+            <div class="replace-input-row">
+              <label class="field-label" for="replaceInput">Replacement</label>
+              <input
+                type="text"
+                id="replaceInput"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="supports $1, $2, $& (full match)…"
+              />
+            </div>
+            <div class="output-scroll">
+              <pre id="replaceView"></pre>
+            </div>
+          </div>
+
+          <!-- GROUPS MODE -->
+          <div class="pane-mode" id="paneGroups" role="tabpanel" hidden>
+            <div class="pane-head">
+              <h2>Capture Groups</h2>
+              <span class="pane-stat" id="groupCount">0 matches</span>
+              <span class="spacer"></span>
+              <button type="button" class="mini-btn" id="copyGroupsBtn">Copy JSON</button>
+            </div>
+            <div class="output-scroll">
+              <div id="groupsView" class="groups-view"></div>
+              <div class="empty-hint" id="emptyGroupsHint" hidden>
+                <span class="empty-hint-title">No groups</span>
+                <span class="empty-hint-sub">Add (parentheses) to your pattern</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============ STATUS BAR ============ -->
+    <footer class="status-bar">
+      <code class="regex-summary" id="regexSummary">// awaiting pattern</code>
+      <div class="status-stats">
+        <span id="statChars">0 chars</span><span class="dot-sep">&middot;</span>
+        <span id="statLines">0 lines</span><span class="dot-sep">&middot;</span>
+        <span id="statMatches">0 matches</span><span class="dot-sep">&middot;</span>
+        <span class="hint"><kbd>?</kbd> shortcuts</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ HISTORY DRAWER ============ -->
+  <aside class="drawer" id="historyDrawer" aria-hidden="true" role="dialog" aria-label="Pattern history">
+    <div class="drawer-head">
+      <h3>Pattern History</h3>
+      <div class="drawer-actions">
+        <button type="button" class="mini-btn" id="exportBtn" title="Export all patterns as JSON">Export</button>
+        <button type="button" class="mini-btn" id="importBtn" title="Import patterns from JSON">Import</button>
+        <button type="button" class="mini-btn danger" id="clearHistoryBtn" title="Clear all history">Clear</button>
+        <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <ul class="history-list" id="historyList"></ul>
+    <input type="file" id="importFile" accept="application/json" hidden />
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- ============ MODAL (shortcuts) ============ -->
+  <div class="modal" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="shortcutsTitle">Keyboard shortcuts</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <dl class="shortcut-list">
+        <div><dt><kbd>Ctrl</kbd>+<kbd>Enter</kbd></dt><dd>Re-evaluate pattern</dd></div>
+        <div><dt><kbd>Ctrl</kbd>+<kbd>H</kbd></dt><dd>Open pattern history</dd></div>
+        <div><dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></dt><dd>Copy output</dd></div>
+        <div><dt><kbd>Ctrl</kbd>+<kbd>L</kbd></dt><dd>Clear input</dd></div>
+        <div><dt><kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></dt><dd>Switch Highlight / Replace / Groups</dd></div>
+        <div><dt><kbd>?</kbd> <em>(outside inputs)</em></dt><dd>Show this dialog</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close dialogs / drawer</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p class="noscript">RegexCore requires JavaScript to evaluate patterns.</p></noscript>
+
+  <script src="js/storage.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/utilities.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
